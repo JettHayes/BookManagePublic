@@ -1,4 +1,4 @@
-# Book Management Template
+# BookManage
 
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.0-6DB33F?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?style=flat-square&logo=vue.js)](https://vuejs.org/)
@@ -11,7 +11,7 @@
 
 ## 简介
 
-**Book Management Template** 是一个基于 **Spring Boot 3** 与 **Vue 3 + Vite** 构建的前后端分离图书管理系统模板。
+**BookManage** 是一个基于 **Spring Boot 3** 与 **Vue 3 + Vite** 构建的前后端分离图书管理系统模板。
 
 本项目已经过脱敏与模板化处理，保留了图书浏览、借阅流转、评论评分、推荐逻辑、后台管理、AI 阅读助手等完整功能骨架，适合作为全栈项目练习、课程演示原型、个人二次开发基础模板或界面交互参考。
 
