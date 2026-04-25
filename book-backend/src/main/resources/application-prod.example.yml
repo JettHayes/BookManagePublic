@@ -1,0 +1,51 @@
+# Backend production configuration example.
+server:
+  address: 127.0.0.1
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/book_management_template?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true"
+    username: example_prod_user
+    password: example_prod_password
+  security:
+    user:
+      name: example_prod_admin
+      password: example_prod_admin_password
+  mail:
+    username: sender@example.com
+    password: example_mail_auth_code
+
+captcha:
+  secret: example_captcha_secret
+
+user:
+  defaultPassword: example_user_password
+
+file:
+  base-path: /opt/book-management-template/files/
+
+logging:
+  file:
+    name: /opt/book-management-template/logs/backend.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: /opt/book-management-template/logs/backend.%d{yyyy-MM-dd}.%i.log
+      max-file-size: 50MB
+      max-history: 30
+      total-size-cap: 5GB
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+knife4j:
+  enable: false
+
+ai-chat:
+  api-key: example_ai_api_key
+
+external-search:
+  api-key: example_search_api_key

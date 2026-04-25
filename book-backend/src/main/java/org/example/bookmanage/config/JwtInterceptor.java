@@ -1,0 +1,71 @@
+// Backend source file for JwtInterceptor.
+package org.example.bookmanage.config;
+
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTVerifier;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
+
+import jakarta.annotation.Resource;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.example.bookmanage.entity.User;
+import org.example.bookmanage.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+@Component
+public class JwtInterceptor implements HandlerInterceptor {
+    public static final Logger LOGGER = LoggerFactory.getLogger(HandlerInterceptor.class);
+    @Resource
+    private UserService userService;
+
+    @Override
+    public boolean preHandle(HttpServletRequest request,  HttpServletResponse response,  Object handler) throws Exception {
+        if ("OPTIONS".equals(request.getMethod())) {
+            return true;
+        }
+        
+        String token = request.getHeader("token");
+        if (StringUtils.isBlank(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().print("Token缺失");
+            return false;
+        }
+
+        User user;
+        try {
+            String userId = JWT.decode(token).getAudience().get(0);
+            user = userService.getUserById(Long.valueOf(userId));
+        } catch (Exception e) {
+            String errMsg = "token失效，重新登录！";
+            LOGGER.error(errMsg, e);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().print(errMsg);
+            return false;
+        }
+        if (user == null) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().print("User not found");
+            return false;
+        }
+        try {
+            JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(user.getPassword())).build();
+            jwtVerifier.verify(token);
+        } catch (JWTVerificationException e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().print("token认证失败，重新登录！");
+            return false;
+        }
+        LOGGER.info("验证成功，允许放行。UserId: {}", user.getId());
+        return HandlerInterceptor.super.preHandle(request, response, handler);
+    }
+
+}

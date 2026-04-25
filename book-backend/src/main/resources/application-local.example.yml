@@ -1,0 +1,26 @@
+# Backend local configuration example.
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/book_management_template?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true"
+    username: example_local_user
+    password: example_local_password
+  security:
+    user:
+      name: example_admin
+      password: example_admin_password
+  mail:
+    username: sender@example.com
+    password: example_mail_auth_code
+
+user:
+  defaultPassword: example_user_password
+
+ai-chat:
+  api-key: example_ai_api_key
+
+external-search:
+  api-key: example_search_api_key
+
+captcha:
+  secret: example_captcha_secret

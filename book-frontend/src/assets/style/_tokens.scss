@@ -1,0 +1,78 @@
+// ========================================
+// Design Tokens - 全局唯一真相源
+// ========================================
+
+// === 色彩体系 ===
+// "黑曜石科技" (Obsidian Tech) - 理性克制、信息清晰、充满科技张力
+$color-primary: #2563EB;          // 电路蓝 - 理性、专业、科技
+$color-primary-light: #3B82F6;    // 明亮蓝 - 悬停/交互
+$color-primary-lighter: #EFF6FF;  // 冰蓝薄雾 - 背景着色
+$color-primary-dark: #1D4ED8;     // 深邃蓝 - 按下/激活
+
+$color-accent: #06B6D4;           // 信号青 - 数据装饰、状态高亮
+$color-accent-light: #ECFEFF;
+
+$color-success: #059669;          // 翠绿（冷调）
+$color-warning: #D97706;          // 琥珀
+$color-danger: #DC2626;           // 警报红
+
+$color-text-primary: #0F172A;     // 深石墨 - 最高可读性
+$color-text-secondary: #475569;   // 冷灰蓝 (Slate 600)
+$color-text-tertiary: #94A3B8;    // 银蓝灰 (Slate 400)
+$color-text-inverse: #F8FAFC;
+
+$color-bg-page: #F1F5F9;          // 冷灰蓝基底 - 科技底色 (Slate 100)
+$color-bg-card: #FFFFFF;
+$color-bg-subtle: #E2E8F0;        // 冷灰蓝 - 分割区域 (Slate 200)
+$color-border: #CBD5E1;           // Slate 300
+$color-border-light: #E2E8F0;     // Slate 200
+
+// 深色侧边栏专用
+$color-sidebar-bg: #0F172A;       // Slate 900
+$color-sidebar-bg-light: #1E293B; // Slate 800
+$color-sidebar-text: #CBD5E1;     // Slate 300
+$color-sidebar-text-active: #F8FAFC;
+$color-sidebar-hover: rgba(59, 130, 246, 0.12);
+$color-sidebar-active: rgba(37, 99, 235, 0.25);
+
+// === 圆角 ===
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-full: 9999px;
+
+// === 阴影（3 级递进，冷调蓝灰色） ===
+$shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+$shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+$shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+$shadow-xl: 0 16px 48px rgba(15, 23, 42, 0.14);
+
+// === 间距 ===
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+$space-2xl: 64px;
+
+// === 字体 ===
+$font-family: 'SourceHanSansCN', sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+// === 字号 ===
+$text-xs: 12px;
+$text-sm: 13px;
+$text-base: 14px;
+$text-md: 16px;
+$text-lg: 20px;
+$text-xl: 24px;
+$text-2xl: 32px;
+$text-3xl: clamp(28px, 4vw, 40px);
+
+// === 过渡 ===
+$ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$duration-fast: 0.15s;
+$duration-normal: 0.25s;
+$duration-slow: 0.4s;

@@ -1,0 +1,93 @@
+// ========================================
+// Element Plus 主题覆盖
+// 引用 Design Tokens 统一颜色
+// ========================================
+
+@use 'tokens' as t;
+
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+
+  'primary': (
+
+    'base': t.$color-primary,
+
+  ),
+
+  'success': (
+
+    'base': t.$color-success,
+
+  ),
+
+  'warning': (
+
+    'base': t.$color-warning,
+
+  ),
+
+  'danger': (
+
+    'base': t.$color-danger,
+
+  ),
+
+  'info': (
+
+    'base': t.$color-text-tertiary,
+
+  )
+
+),
+
+  $common-component-size: (
+    'large': 40px,
+    'default': 32px,
+    'small': 24px,
+  ),
+  $border-radius: (
+    'base': t.$radius-sm,
+    'small': t.$space-xs,
+    'round': t.$radius-full,
+    'circle': t.$radius-full,
+  ),
+
+  // 卡片组件
+  $card: (
+    'border-color': t.$color-border-light,
+    'border-radius': t.$radius-lg,
+    'padding': 20px,
+    'shadow': t.$shadow-sm
+  ),
+  $tag:(
+    'border-radius': t.$radius-sm
+  ),
+
+  // switch 组件
+  $switch: (
+    'core-border-radius': 10px,
+    'button-border-radius': 10px
+  ),
+
+  // 对话框组件
+  $dialog: (
+    'border-radius': t.$radius-lg,
+    'padding-primary': 24px,
+    'margin-top': 15vh
+  ),
+
+  // 表单相关组件
+  $input: (
+    'border-radius': t.$radius-sm,
+    'hover-border-color': t.$color-primary,
+    'focus-border-color': t.$color-primary
+  ),
+  $form: (
+    'label-font-size': t.$text-base,
+    'error-font-size': t.$text-xs
+  )
+);
+
+// 如果只是按需导入，则可以忽略以下内容。
+// 如果你想导入所有样式:
+@use "element-plus/theme-chalk/src/index.scss" as *;

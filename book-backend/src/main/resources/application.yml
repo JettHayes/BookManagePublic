@@ -1,0 +1,111 @@
+# Backend default configuration template.
+server:
+  port: 1234
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: book-management-backend
+  profiles:
+    active: local
+  mvc:
+    static-path-pattern: /**
+  web:
+    resources:
+      static-locations: classpath:/static/
+  jackson:
+    default-property-inclusion: non_empty
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+  mail:
+    host: smtp.example.com
+    port: 465
+    protocol: smtps
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.timeout: 10000
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.writetimeout: 10000
+
+springdoc:
+  swagger-ui:
+    path: /api/swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    enabled: true
+  enable-spring-security: false
+  api-docs:
+    path: /api/v3/api-docs
+    enabled: true
+  paths-to-match: /api/**
+  packages-to-scan: org.example.bookmanage
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    use-built-in-alias-types: true
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  global-config:
+    banner: false
+
+ai:
+  rate-limit:
+    max-requests-per-minute: 20
+
+ai-chat:
+  api-key: ""
+  model: example-chat-model
+  base-url: https://api.example.com/v1
+  max-tokens: 1024
+
+external-search:
+  api-key: ""
+  search-base-url: https://search-api.example.com
+  knowledge-base-url: https://knowledge-api.example.com
+  max-results: 3
+
+captcha:
+  secret: ""
+  verify-url: https://captcha.example.com/siteverify
+
+mail:
+  forget-code:
+    length: 6
+    ttl-minutes: 10
+    send-interval-seconds: 60
+    max-attempts: 5
+    subject: "Book Management Password Reset Code"
+    from-name: Book Management Template
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+knife4j:
+  enable: false
